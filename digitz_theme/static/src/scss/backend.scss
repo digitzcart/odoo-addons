@@ -1,0 +1,86 @@
+// ===== Digitz Theme - corporate indigo, light =====
+
+// Top navigation bar
+.o_main_navbar {
+    background-color: #4F46E5 !important;
+    border-bottom: none !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+.o_main_navbar,
+.o_main_navbar .o_menu_brand,
+.o_main_navbar .o_nav_entry,
+.o_main_navbar .dropdown-toggle,
+.o_main_navbar button,
+.o_main_navbar a,
+.o_main_navbar .o_menu_sections a {
+    color: #FFFFFF !important;
+}
+.o_main_navbar .o_menu_brand {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+.o_main_navbar .o_nav_entry:hover,
+.o_main_navbar .dropdown-toggle:hover,
+.o_main_navbar a:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-radius: 6px;
+}
+
+// Primary buttons
+.btn-primary,
+.o_form_button_save,
+.btn.btn-primary {
+    background-color: #4F46E5 !important;
+    border-color: #4F46E5 !important;
+    color: #FFFFFF !important;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #4338CA !important;
+    border-color: #4338CA !important;
+}
+.btn-secondary {
+    border-radius: 7px;
+}
+
+// Links & accents
+.o_form_uri,
+a.o_form_uri > span,
+.o_field_widget a {
+    color: #4F46E5;
+}
+
+// Content area
+.o_action_manager,
+.o_content,
+.o_web_client {
+    background-color: #F8FAFC;
+}
+
+// Cards / sheets
+.o_form_sheet {
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+}
+
+// Status badges -> rounded pills
+.badge,
+.o_field_badge .badge {
+    border-radius: 20px !important;
+    padding: 0.32em 0.8em !important;
+    font-weight: 600;
+}
+
+// List view headers
+.o_list_table thead th {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    color: #94A3B8;
+}
+
+// Accent for active/selected items
+.o_searchview .o_facet_values,
+.o_cp_switch_buttons .btn.active {
+    color: #06B6D4;
+}
