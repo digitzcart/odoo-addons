@@ -22,6 +22,11 @@
         <field name="model">todo.task</field>
         <field name="arch" type="xml">
             <form string="To-Do Task">
+                <header>
+                    <button name="action_create_opportunity" type="object"
+                            string="Convert to Opportunity" class="btn-primary"
+                            invisible="opportunity_id != False"/>
+                </header>
                 <sheet>
                     <group>
                         <group>

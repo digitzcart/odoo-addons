@@ -27,3 +27,22 @@ class TodoTask(models.Model):
         [('todo', 'To Do'), ('in_progress', 'In Progress'), ('done', 'Done')],
         string='Status', default='todo')
     is_done = fields.Boolean(string='Completed')
+
+    def action_create_opportunity(self):
+        """Convert this task into a CRM opportunity and link it back."""
+        self.ensure_one()
+        lead = self.env['crm.lead'].create({
+            'name': self.name,
+            'type': 'opportunity',
+            'description': self.description or False,
+            'user_id': self.user_id.id or False,
+        })
+        self.opportunity_id = lead.id
+        return {
+            'name': 'Opportunity',
+            'type': 'ir.actions.act_window',
+            'res_model': 'crm.lead',
+            'res_id': lead.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }

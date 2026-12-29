@@ -1,6 +1,6 @@
 {
     'name': 'To-Do App',
-    'version': '18.0.1.2.0',
+    'version': '18.0.1.3.0',
     'summary': 'A simple to-do task manager',
     'description': 'Your first custom Odoo 18 module: create, track and complete to-do tasks.',
     'author': 'Digitzcart',
