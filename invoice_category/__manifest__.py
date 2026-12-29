@@ -1,6 +1,6 @@
 {
     'name': 'Invoice Line Category',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'summary': 'Add a Category pick-list to invoice line items',
     'description': 'Adds a manageable Category dropdown on each invoice/bill line.',
     'author': 'Digitzcart',
