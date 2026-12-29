@@ -10,6 +10,11 @@ class TodoTask(models.Model):
     description = fields.Text(string='Description')
     sequence = fields.Integer(default=10)
     deadline = fields.Date(string='Deadline')
+    user_id = fields.Many2one(
+        'res.users',
+        string='Assigned To',
+        default=lambda self: self.env.user,
+    )
     priority = fields.Selection(
         [('0', 'Low'), ('1', 'Medium'), ('2', 'High')],
         string='Priority', default='1')
