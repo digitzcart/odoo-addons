@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cat_product" model="invoice.line.category">
+        <field name="name">Product</field>
+    </record>
+    <record id="cat_service" model="invoice.line.category">
+        <field name="name">Service</field>
+    </record>
+    <record id="cat_shipping" model="invoice.line.category">
+        <field name="name">Shipping</field>
+    </record>
+    <record id="cat_discount" model="invoice.line.category">
+        <field name="name">Discount</field>
+    </record>
+</odoo>
