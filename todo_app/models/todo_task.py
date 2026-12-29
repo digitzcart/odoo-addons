@@ -7,6 +7,11 @@ class TodoTask(models.Model):
     _order = 'sequence, id'
 
     name = fields.Char(string='Title', required=True)
+    opportunity_id = fields.Many2one(
+        'crm.lead',
+        string='Opportunity',
+        domain="[('type', '=', 'opportunity')]",
+    )
     description = fields.Text(string='Description')
     sequence = fields.Integer(default=10)
     deadline = fields.Date(string='Deadline')

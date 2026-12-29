@@ -1,5 +1,7 @@
 #!/bin/bash
 # Auto-deploy: when GitHub has a new commit, pull it and upgrade Odoo.
+exec 9>/tmp/odoo-deploy.lock
+flock -n 9 || exit 0
 REPO=/opt/odoo/addons
 FORCE="$1"
 cd "$REPO" 2>/dev/null || exit 0
