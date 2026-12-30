@@ -57,8 +57,8 @@
               <t t-foreach="o.invoice_line_ids.filtered(lambda l: l.display_type not in ('line_section', 'line_note'))" t-as="line">
                 <tr style="border-bottom:1px solid #F1F5F9;">
                   <td style="padding:8px; color:#64748B;"><span t-esc="line_index + 1"/></td>
-                  <td style="padding:8px;" t-field="line.name"/>
-                  <td style="padding:8px; color:#475569;" t-field="line.category_id.name"/>
+                  <td style="padding:8px;"><span t-field="line.name"/></td>
+                  <td style="padding:8px; color:#475569;"><span t-field="line.category_id.name"/></td>
                   <td style="padding:8px; text-align:right; color:#475569;"><span t-field="line.quantity"/></td>
                   <td style="padding:8px; text-align:right; color:#475569;">
                     <span t-field="line.price_unit" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
