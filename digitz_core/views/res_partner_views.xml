@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Contact form: add the Contact Status pick list (shown on Add & Edit) -->
+    <record id="view_partner_form_contact_status" model="ir.ui.view">
+        <field name="name">res.partner.form.contact.status</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="contact_status"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Contacts list: show Contact Status as an optional column -->
+    <record id="view_partner_tree_contact_status" model="ir.ui.view">
+        <field name="name">res.partner.list.contact.status</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="contact_status" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Contacts search: status filters + group by Contact Status -->
+    <record id="view_res_partner_filter_contact_status" model="ir.ui.view">
+        <field name="name">res.partner.search.contact.status</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="status_new" string="New"
+                        domain="[('contact_status', '=', 'new')]"/>
+                <filter name="status_active" string="Active"
+                        domain="[('contact_status', '=', 'active')]"/>
+                <filter name="status_on_hold" string="On Hold"
+                        domain="[('contact_status', '=', 'on_hold')]"/>
+                <filter name="status_inactive" string="Inactive"
+                        domain="[('contact_status', '=', 'inactive')]"/>
+                <separator/>
+                <filter name="group_contact_status" string="Contact Status"
+                        context="{'group_by': 'contact_status'}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
